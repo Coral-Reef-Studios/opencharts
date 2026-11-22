@@ -24,6 +24,7 @@ enum Tab {
     Sids,
     Stars,
     Apps,
+    Vfr,
     Info,
 }
 
@@ -432,6 +433,17 @@ impl App {
                             {
                                 click_area = Some(r.id.clone());
                             }
+                            let vfr_area = format!("area-{}-vfr", r.id);
+                            if self.bundle.charts.iter().any(|c| c.id == vfr_area)
+                                && ui
+                                    .selectable_label(
+                                        self.chart.as_deref() == Some(&vfr_area) && self.airport.is_none(),
+                                        "VFR area chart",
+                                    )
+                                    .clicked()
+                            {
+                                click_area = Some(format!("{}-vfr", r.id));
+                            }
                             for a in airports {
                                 let sel = self.airport.as_deref() == Some(&a.icao);
                                 let txt = RichText::new(format!("{}   {}", a.icao, a.name));
@@ -516,6 +528,7 @@ impl App {
         let sids = self.charts_for(&icao, "SID");
         let stars = self.charts_for(&icao, "STAR");
         let apps = self.charts_for(&icao, "APP");
+        let vfrs = self.charts_for(&icao, "VFR");
         ui.horizontal(|ui| {
             let mut tab = self.tab;
             if has_ground {
@@ -529,6 +542,9 @@ impl App {
             }
             if !apps.is_empty() {
                 ui.selectable_value(&mut tab, Tab::Apps, format!("Approaches ({})", apps.len()));
+            }
+            if !vfrs.is_empty() {
+                ui.selectable_value(&mut tab, Tab::Vfr, "VFR");
             }
             ui.selectable_value(&mut tab, Tab::Info, "Info");
             if tab != self.tab {
@@ -547,6 +563,11 @@ impl App {
                     }
                     Tab::Apps => {
                         if let Some(c) = apps.first() {
+                            self.open_chart(c.id.clone())
+                        }
+                    }
+                    Tab::Vfr => {
+                        if let Some(c) = vfrs.first() {
                             self.open_chart(c.id.clone())
                         }
                     }
