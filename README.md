@@ -32,9 +32,10 @@ Requirements: Windows 10 or 11 (64-bit) with OpenGL 2.0+ (any GPU from the last 
 | | |
 |---|---|
 | **6 islands** | Great Britain, Isle of Wight, Hispaniola, Cyprus, Madeira, Fairbanks Island, plus a chart of the whole map |
-| **16 airports** | Ground chart, SIDs, STARs and an info page for each |
+| **16 airports** | Ground chart, SIDs, STARs, approaches (where available) and an info page for each |
 | **247 SID & STAR charts** | Real-world AIP procedures, drawn on Project Flight fixes, grouped by runway with an "All" overview |
-| **270 charts** in total | All built into the app, no internet needed · AIRAC 2611 |
+| **18 approach charts** | ILS, LOC and RNP approaches from the official AIP for Gatwick, London City, Cardiff and Fairbanks, more coming soon |
+| **288 charts** in total | All built into the app, no internet needed · AIRAC 2611 |
 
 ## How to use
 

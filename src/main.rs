@@ -23,6 +23,7 @@ enum Tab {
     Ground,
     Sids,
     Stars,
+    Apps,
     Info,
 }
 
@@ -365,7 +366,7 @@ impl App {
                     .charts
                     .iter()
                     .filter(|c| {
-                        (c.kind == "SID" || c.kind == "STAR")
+                        (c.kind == "SID" || c.kind == "STAR" || c.kind == "APP")
                             && c.label != "All"
                             && (norm(&c.label).contains(&q)
                                 || c.title.as_deref().map_or(false, |t| norm(t).contains(&q)))
@@ -389,7 +390,7 @@ impl App {
                             .selectable_label(self.chart.as_deref() == Some(&c.id), txt)
                             .clicked()
                         {
-                            let tab = if c.kind == "SID" { Tab::Sids } else { Tab::Stars };
+                            let tab = match c.kind.as_str() { "SID" => Tab::Sids, "APP" => Tab::Apps, _ => Tab::Stars };
                             click_proc = Some((icao, c.id.clone(), tab));
                         }
                     }
@@ -514,6 +515,7 @@ impl App {
         let has_ground = self.chart_ref(&format!("{}-ground", icao.to_lowercase())).is_some();
         let sids = self.charts_for(&icao, "SID");
         let stars = self.charts_for(&icao, "STAR");
+        let apps = self.charts_for(&icao, "APP");
         ui.horizontal(|ui| {
             let mut tab = self.tab;
             if has_ground {
@@ -524,6 +526,9 @@ impl App {
             }
             if !stars.is_empty() {
                 ui.selectable_value(&mut tab, Tab::Stars, format!("STARs ({})", stars.iter().filter(|c| c.label != "All").count()));
+            }
+            if !apps.is_empty() {
+                ui.selectable_value(&mut tab, Tab::Apps, format!("Approaches ({})", apps.len()));
             }
             ui.selectable_value(&mut tab, Tab::Info, "Info");
             if tab != self.tab {
@@ -540,6 +545,11 @@ impl App {
                             self.open_chart(c.id.clone())
                         }
                     }
+                    Tab::Apps => {
+                        if let Some(c) = apps.first() {
+                            self.open_chart(c.id.clone())
+                        }
+                    }
                     Tab::Info => {}
                 }
             }
@@ -548,6 +558,7 @@ impl App {
         let list = match self.tab {
             Tab::Sids => sids,
             Tab::Stars => stars,
+            Tab::Apps => apps,
             _ => return,
         };
         let mut by_rw: BTreeMap<String, Vec<ChartRef>> = BTreeMap::new();
