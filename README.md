@@ -36,7 +36,7 @@ Requirements: Windows 10 or 11 (64-bit) with OpenGL 2.0+ (any GPU from the last 
 | **247 SID & STAR charts** | Real-world AIP procedures, drawn on Project Flight fixes, grouped by runway with an "All" overview |
 | **18 approach charts** | ILS, LOC and RNP approaches from the official AIP for Gatwick, London City, Cardiff and Fairbanks, more coming soon |
 | **11 VFR charts** | Visual approach charts (ATZ, circuits, VRPs) for 8 aerodromes and VFR area charts for Great Britain, Isle of Wight and Cyprus |
-| **299 charts** in total | All built into the app, no internet needed · AIRAC 2611 |
+| **299 charts** in total | All built into the app, no internet needed · AIRAC 2612 |
 
 ## How to use
 

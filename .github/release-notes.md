@@ -1,12 +1,10 @@
-### New: VFR charts
-**Visual approach charts** (new **VFR** tab) for London Gatwick, London City, Cardiff, Caernarfon, Bembridge, Bolt Head, Larnaca and Paphos:
-- ATZ at real size, CTR, frequencies
-- Circuit patterns with direction and height where published (Caernarfon, Larnaca, Paphos)
-- Visual reference points with a table of real-world coordinates, bearing and distance
-- Cyprus VFR routes (Marki/Klirou, Limassol, Akoursos, Letymvou, Pachna and more)
+### AIRAC 2612 (effective 26 NOV 2026)
+All 299 charts are reissued for AIRAC 2612.
 
-**VFR area charts** for Great Britain, Isle of Wight and Cyprus: aerodromes, ATZs, and on Cyprus the VFR routes and reporting points.
+**What changed in the source data**
+- **London City (EGLC):** magnetic variation updated to 1.4°E (2027). The real SID, STAR and approach charts were reissued with magnetic tracks and headings about 1° lower. Fixes, altitudes and speed limits on the openCharts procedures are unchanged.
+- **Caernarfon (EGCK):** ATZ hours are now published: 0900-1645 (0800-1545) and by arrangement. They are shown in the VFR chart notes.
+- **Fairbanks (PAFA):** checked against FAA d-TPP cycle 2612. No procedure changes.
+- **London Gatwick (EGKK) and Cardiff (EGFF):** nothing that openCharts shows has changed. Pavement strength moved from PCN to PCR, and Cardiff Heliport was relabelled.
 
-Project Flight's Great Britain is roughly 1/12 of real scale, so UK VRPs keep their real bearing from the aerodrome but are placed on a ring just outside the ATZ. Cyprus points are placed from their real coordinates.
-
-Sources: UK AIP (AIRAC 2611), VATSIM UK sector file (VRP coordinates), Cyprus DCA Local VFR Manual.
+Sources: UK AIP (AIRAC 12/2026), FAA d-TPP 2612, VATSIM UK sector file (VRP coordinates), Cyprus DCA Local VFR Manual.
