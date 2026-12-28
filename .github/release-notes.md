@@ -1,10 +1,19 @@
-### AIRAC 2612 (effective 26 NOV 2026)
-All 299 charts are reissued for AIRAC 2612.
+### New approach charts, and AIRAC 2613 (effective 24 DEC 2026)
+openCharts now has 345 charts, 46 of them new.
 
-**What changed in the source data**
-- **London City (EGLC):** magnetic variation updated to 1.4°E (2027). The real SID, STAR and approach charts were reissued with magnetic tracks and headings about 1° lower. Fixes, altitudes and speed limits on the openCharts procedures are unchanged.
-- **Caernarfon (EGCK):** ATZ hours are now published: 0900-1645 (0800-1545) and by arrangement. They are shown in the VFR chart notes.
-- **Fairbanks (PAFA):** checked against FAA d-TPP cycle 2612. No procedure changes.
-- **London Gatwick (EGKK) and Cardiff (EGFF):** nothing that openCharts shows has changed. Pavement strength moved from PCN to PCR, and Cardiff Heliport was relabelled.
+**New approach charts**
+- **Larnaca (LCLK):** 14 charts
+- **Paphos (LCPH):** 15 charts
+- **Madeira (LPMA):** 11 charts
+- **Fairbanks (PAFA):** 6 more, 8 in total
 
-Sources: UK AIP (AIRAC 12/2026), FAA d-TPP 2612, VATSIM UK sector file (VRP coordinates), Cyprus DCA Local VFR Manual.
+They cover ILS, VOR, RNP and RNP AR approaches, plus visual approaches for Madeira, Larnaca and Paphos. Open an airport and pick the **Approaches** tab. Minima we could not read from the source are left out.
+
+**What changed for AIRAC 2613**
+- **Cardiff (EGFF):** runway 12/30 is now 2352 m long (was 2354 m).
+- **London Gatwick (EGKK), London City (EGLC) and Caernarfon (EGCK):** compared with the previous cycle. Nothing that openCharts shows has changed.
+- **Fairbanks (PAFA):** compared with the previous FAA cycle. No procedure changes.
+- **Punta Cana (MDPC) and Santiago (MDST):** the Dominican AIP has no amendment for this cycle. The next one takes effect on 21 JAN 2027.
+- **Madeira (LPMA), Larnaca (LCLK) and Paphos (LCPH):** the official sites could not be reached for this cycle. These charts use the AIP Portugal edition of 26 NOV 2026 and the AIP Cyprus edition of 1 OCT 2026.
+
+Sources: UK AIP (AIRAC 13/2026), FAA d-TPP 2613, AIP Portugal (AIRAC 008-26), AIP Cyprus (AMDT AIRAC 004/26), AIP República Dominicana, VATSIM UK sector file (VRP coordinates), Cyprus DCA Local VFR Manual.
