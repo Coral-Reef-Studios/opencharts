@@ -1,6 +1,6 @@
 [package]
 name = "opencharts"
-version = "1.8.1"
+version = "1.9.0"
 edition = "2021"
 description = "openCharts - Project Flight charts for PC"
 authors = ["uraXium"]
